@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=delete" />
+    <title>Document</title>
+</head>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #ecf8f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+    }
+
+    main {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+
+        margin-top: 50px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-top: 0;
+    }
+
+    .input-section {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+
+        #task-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        #add-task {
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #add-task:hover {
+            background-color: #218838;
+        }
+    }
+
+    .new-task {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f9f9f9;
+        padding: 12px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+        border-left: 4px solid #007bff;
+    }
+
+    .delete-btn {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .delete-btn:hover {
+        background-color: #c82333;
+    }
+</style>
+
+<body>
+    <main>
+        <h1>My To-Do List</h1>
+
+        <div class="input-section">
+            <input type="text" id="task-input" placeholder="Add a new task...">
+            <button id="add-task">Add Task</button>
+        </div>
+
+        <div id="task-display"></div>
+    </main>
+
+</body>
+
+</html>
+
+<script>
+
+    let taskInput = document.getElementById('task-input')
+    let addTask = document.getElementById('add-task')
+    let taskDisplay = document.getElementById('task-display')
+
+
+    addTask.addEventListener('click', function () {
+
+        let userTaskInput = taskInput.value.trim();
+
+        if (userTaskInput === '') {
+            alert('please add a task.')
+            return;
+        }
+
+        if (userTaskInput.length < 3) {
+            alert('Task must be at least 3 characters long.');
+            return;
+        }
+
+        if (userTaskInput.length > 50) {
+            alert('Task is too long (Max 50 characters).');
+            return;
+        }
+
+        userTaskInput = userTaskInput.charAt(0).toUpperCase() + userTaskInput.slice(1);
+
+        if (taskDisplay.innerHTML.includes(userTaskInput)) {
+            alert('This task already exists!');
+            return;
+        }
+
+        let newTaskDisplay = ` <div class="new-task">
+            <span>${userTaskInput}</span>
+            <button class="delete-btn" onclick="this.parentElement.remove()">                
+                <span class="material-symbols-outlined">delete</span> 
+            </button>
+        </div> `
+
+        taskDisplay.innerHTML += newTaskDisplay;
+
+        taskInput.value = ''
+
+    });
+
+
+</script>
